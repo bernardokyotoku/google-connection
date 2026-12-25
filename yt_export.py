@@ -349,7 +349,7 @@ def export_personal(yt, args, outdir: Path):
             entry["note"] = ("YouTube no longer returns Watch Later contents through the "
                              "official Data API. Use fetch_wl_ytdlp.sh on a machine where "
                              "you are logged into YouTube in a browser — see README.md.")
-        if pid == "LM" and not entry["items"] and not entry["note"]:
+        if pid == "LM" and not entry["items"] and not entry["note"] and not args.skip_items:
             entry["note"] = "No liked-music playlist exists for this account."
         master["special"][fname] = entry
         if entry["items"]:

@@ -40,7 +40,7 @@ def die(msg):
 
 def get_credentials() -> Credentials:
     if not TOKEN_FILE.exists():
-        die("no token.json — run: .venv/bin/python authorize_paste.py start")
+        die("no token-gmail.json — run: .venv/bin/python authorize_paste.py start --service gmail")
     try:
         creds = Credentials.from_authorized_user_file(str(TOKEN_FILE), SCOPES)
     except Exception as e:
