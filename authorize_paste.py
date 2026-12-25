@@ -41,10 +41,10 @@ SERVICES = {
         "hint": ".venv/bin/python yt_export.py",
     },
     "gmail": {
-        "scope": "https://www.googleapis.com/auth/gmail.readonly",
+        "scope": "https://www.googleapis.com/auth/gmail.modify",
         "port": 8096,
         "token": "token-gmail.json",
-        "hint": ".venv/bin/python gmail_read.py recent 10",
+        "hint": ".venv/bin/python gmail_tool.py recent 10",
     },
 }
 

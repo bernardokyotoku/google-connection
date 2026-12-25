@@ -10,7 +10,7 @@ Current services:
 | Service | Tool | Scope | Token file |
 |---------|------|-------|------------|
 | YouTube | `yt_export.py` — playlists, liked videos, watch-later status, any channel's public side | `youtube.readonly` | `token-youtube.json` |
-| Gmail | `gmail_read.py` — recent / unread / search / read / labels | `gmail.readonly` | `token-gmail.json` |
+| Gmail | `gmail_tool.py` — read, search, trash (recoverable), archive, mark-read, bulk actions | `gmail.modify` | `token-gmail.json` |
 
 Also includes an **API-key mode** for public YouTube data (`--channel`,
 `--playlist` — key picked up from `$YT_API_KEY` or `~/.dsh/.env`, never
@@ -62,17 +62,22 @@ configuration can ever reach them** (a key has no user identity). Watch
 Later contents stopped being served by the Data API; use
 `fetch_wl_ytdlp.sh` on a machine with a logged-in browser.
 
-## Gmail reader
+## Gmail tool
 
 ```bash
-.venv/bin/python gmail_read.py recent 15
-.venv/bin/python gmail_read.py unread
-.venv/bin/python gmail_read.py search "from:bank newer_than:30d has:attachment"
-.venv/bin/python gmail_read.py read <MESSAGE_ID>
-.venv/bin/python gmail_read.py labels
+.venv/bin/python gmail_tool.py recent 15
+.venv/bin/python gmail_tool.py unread
+.venv/bin/python gmail_tool.py search "from:bank newer_than:30d has:attachment"
+.venv/bin/python gmail_tool.py read <MESSAGE_ID>
+.venv/bin/python gmail_tool.py labels
+.venv/bin/python gmail_tool.py trash <MESSAGE_ID>      # recoverable for 30 days
+.venv/bin/python gmail_tool.py bulk --query "category:promotions older_than:180d" --action trash
 ```
 
-Read-only: no send, modify, or delete. `search` takes full Gmail operators.
+`bulk` dry-runs by default (count + sample only) and changes nothing
+without `--yes`. Scope is `gmail.modify`: read, trash, archive, labels,
+mark read/unread — **no permanent delete**; everything stays recoverable
+in the trash for 30 days until Gmail purges it.
 
 ## Adding more services
 
@@ -94,7 +99,7 @@ Gmail API: far more generous. Each yt_export run prints its own usage.
 ## Files
 
 - `yt_export.py` — YouTube exporter
-- `gmail_read.py` — Gmail reader
+- `gmail_tool.py` — Gmail reader + trash/archive/labels (dry-run-first bulk)
 - `authorize_paste.py` — per-service consent (paste-back flow)
 - `fetch_wl_ytdlp.sh` — Watch Later fallback via yt-dlp + browser cookies
 - `setup.sh`, `requirements.txt` — environment
